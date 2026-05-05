@@ -1,36 +1,44 @@
 #include "train.h"
 
-// Stack Operations
 Node *createNode(Train t)
 {
+    // allocate memory for new heap
     Node *newNode = (Node *)malloc(sizeof(Node));
     if (!newNode)
+    {
+        printf("Memory allocation failed!\n");
         exit(1);
+    }
     newNode->data = t;
     newNode->next = NULL;
     newNode->prev = NULL;
     return newNode;
 }
 
+// add elements to the top of the stack
 void push(Node **top, Train t)
 {
     Node *newNode = createNode(t);
+
     if (*top != NULL)
     {
         newNode->next = *top;
         (*top)->prev = newNode;
     }
+    // update the top pointer
     *top = newNode;
     printf("Train %d pushed to Stack.\n", t.trainNumber);
 }
 
+// remove the elements from the top
 void pop(Node **top)
 {
     if (*top == NULL)
     {
-        printf("Stack Underflow!\n");
+        printf("Stack Underflow! Nothing to pop.\n");
         return;
     }
+
     Node *temp = *top;
     *top = (*top)->next;
     if (*top != NULL)
@@ -39,6 +47,7 @@ void pop(Node **top)
     free(temp);
 }
 
+// from top to bottom
 void displayStack(Node *top)
 {
     if (top == NULL)
@@ -48,6 +57,7 @@ void displayStack(Node *top)
     }
     printf("\n--- Stack Contents (Top to Bottom) ---\n");
     Node *current = top;
+
     while (current != NULL)
     {
         printf("Train #%d to %s (%.2f hours)\n", current->data.trainNumber, current->data.destination, current->data.travelTime);
@@ -55,6 +65,7 @@ void displayStack(Node *top)
     }
 }
 
+// Linear search through the linked list
 void searchStackByNumber(Node *top, int number)
 {
     Node *current = top;
@@ -75,6 +86,7 @@ void searchStackByNumber(Node *top, int number)
 void saveStackToFile(Node *top, const char *filename)
 {
     FILE *file;
+
     if (strstr(filename, ".txt"))
     {
         file = fopen(filename, "w");
@@ -91,6 +103,7 @@ void saveStackToFile(Node *top, const char *filename)
     }
     else
     {
+        // in binary
         file = fopen(filename, "wb");
         Node *current = top;
         while (current != NULL)
@@ -99,6 +112,7 @@ void saveStackToFile(Node *top, const char *filename)
             current = current->next;
         }
     }
+
     if (file)
     {
         fclose(file);
@@ -108,13 +122,14 @@ void saveStackToFile(Node *top, const char *filename)
 
 int main()
 {
-    Node *stackTop = NULL;
+    Node *stackTop = NULL; // Initialize empty stack
     int choice;
     char filename[256];
 
+    // menu
     while (1)
     {
-        printf("\n=== STACK MENU ===\n");
+        printf("\n STACK MENU\n");
         printf("1. Push Train\n2. Pop Train\n3. Display Stack\n4. Search Stack\n5. Save to File\n0. Exit\nChoice: ");
         scanf("%d", &choice);
 

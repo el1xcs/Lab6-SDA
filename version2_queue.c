@@ -1,6 +1,5 @@
 #include "train.h"
 
-// Queue Operations
 Node *createNode(Train t)
 {
     Node *newNode = (Node *)malloc(sizeof(Node));
@@ -12,9 +11,11 @@ Node *createNode(Train t)
     return newNode;
 }
 
+// add elements to the tail of the queue
 void enqueue(Node **front, Node **rear, Train t)
 {
     Node *newNode = createNode(t);
+
     if (*rear == NULL)
     {
         *front = *rear = newNode;
@@ -28,56 +29,83 @@ void enqueue(Node **front, Node **rear, Train t)
     printf("Train %d enqueued.\n", t.trainNumber);
 }
 
+// priority queue, then sort by time
 void priorityEnqueue(Node **front, Node **rear, Train t)
 {
     Node *newNode = createNode(t);
+
     if (*front == NULL)
     {
         *front = *rear = newNode;
         return;
     }
-    // Priority based on shortest travel time
+
+    // shortest time goes to the front
     if (t.travelTime < (*front)->data.travelTime)
     {
         newNode->next = *front;
         (*front)->prev = newNode;
         *front = newNode;
     }
+    // find correct spot
     else
     {
         Node *current = *front;
+
+        // until longer time
         while (current->next != NULL && current->next->data.travelTime <= t.travelTime)
         {
             current = current->next;
         }
+
         newNode->next = current->next;
+
+        // update pointer
         if (current->next != NULL)
+        {
             current->next->prev = newNode;
+        }
         else
+        {
+            // if at the end, update rear
             *rear = newNode;
+        }
+
         newNode->prev = current;
         current->next = newNode;
     }
     printf("Train %d priority enqueued.\n", t.trainNumber);
 }
 
+// remove from the front
 void dequeue(Node **front, Node **rear)
 {
     if (*front == NULL)
     {
-        printf("Queue Underflow!\n");
+        printf("Queue Underflow! Nothing to dequeue.\n");
         return;
     }
+
     Node *temp = *front;
+
+    // Move front pointer to the next element
     *front = (*front)->next;
+
+    // if the queue is empty, make rear null
     if (*front == NULL)
+    {
         *rear = NULL;
+    }
     else
+    {
         (*front)->prev = NULL;
+    }
+
     printf("Train %d dequeued.\n", temp->data.trainNumber);
     free(temp);
 }
 
+// from front to rear
 void displayQueue(Node *front)
 {
     if (front == NULL)
@@ -94,6 +122,7 @@ void displayQueue(Node *front)
     }
 }
 
+// Linear search through the linked lis
 void searchQueueByNumber(Node *front, int number)
 {
     Node *current = front;
@@ -114,6 +143,7 @@ void searchQueueByNumber(Node *front, int number)
 void saveQueueToFile(Node *front, const char *filename)
 {
     FILE *file;
+
     if (strstr(filename, ".txt"))
     {
         file = fopen(filename, "w");
@@ -138,6 +168,7 @@ void saveQueueToFile(Node *front, const char *filename)
             current = current->next;
         }
     }
+
     if (file)
     {
         fclose(file);
