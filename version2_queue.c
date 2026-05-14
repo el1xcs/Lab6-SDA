@@ -1,7 +1,5 @@
 #include "train.h"
 
-// --- Queue Operations (Circular Doubly Linked) ---
-
 Node *createNode(Train t)
 {
     Node *newNode = (Node *)malloc(sizeof(Node));
@@ -79,7 +77,7 @@ void priorityEnqueue(Node **front, Node **rear, Train t)
     if (current == *rear)
     {
         // If it belongs at the very end
-        free(newNode); // Avoid memory leak
+        free(newNode);
         enqueueRear(front, rear, t);
     }
     else
@@ -159,8 +157,6 @@ void displayQueue(Node *front)
     } while (current != front); // Stop when we circle back
 }
 
-// --- Search Operations ---
-
 void searchByValue(Node *front, int number)
 {
     if (front == NULL)
@@ -204,8 +200,6 @@ void searchByPosition(Node *front, int position)
     } while (current != front);
     printf("Position %d is out of bounds.\n", position);
 }
-
-// --- File Operations ---
 
 void saveQueueToFile(Node *front, const char *filename)
 {
@@ -315,8 +309,6 @@ void deleteFile()
     }
 }
 
-// --- Main Menu ---
-
 int main()
 {
     Node *queueFront = NULL;
@@ -326,7 +318,7 @@ int main()
 
     while (1)
     {
-        printf("\n=== COMPLETE QUEUE MENU ===\n");
+        printf("\n COMPLETE QUEUE MENU\n");
         printf("1. Enqueue Rear (Simple / Deque)\n");
         printf("2. Enqueue Front (Deque)\n");
         printf("3. Priority Enqueue (Fastest Travel)\n");
